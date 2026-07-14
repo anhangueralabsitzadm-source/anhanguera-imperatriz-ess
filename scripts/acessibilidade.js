@@ -46,12 +46,14 @@
         NIVEL:     'a11y_nivel',
         CONTRASTE: 'a11y_contraste',
         ESPACO:    'a11y_espaco',
+        DALTONICO: 'a11y_daltonico',
     };
 
     /* ─── Estado ─────────────────────────────────────────────── */
     let nivelAtual    = parseInt(localStorage.getItem(LS.NIVEL) ?? NIVEL_PADRAO);
     let altoContraste = localStorage.getItem(LS.CONTRASTE) === 'true';
     let espacamento   = localStorage.getItem(LS.ESPACO)    === 'true';
+    let daltonico     = localStorage.getItem(LS.DALTONICO) === 'true';
 
     /* ─── Stylesheet dinâmico ─────────────────────────────────── */
     const styleTag = document.createElement('style');
@@ -214,17 +216,38 @@
             : '<span class="a11y-toggle-icon">↕</span> Ativar';
     }
 
+    /* ─── Modo daltônico ─────────────────────────────────────── */
+    window.toggleDaltonico = function () {
+        daltonico = !daltonico;
+        document.body.classList.toggle('modo-daltonico', daltonico);
+        localStorage.setItem(LS.DALTONICO, daltonico);
+        atualizarBotaoDaltonico(daltonico);
+        anunciarSR(daltonico ? 'Modo daltônico ativado' : 'Modo daltônico desativado');
+    };
+
+    function atualizarBotaoDaltonico(ativo) {
+        const btn = document.getElementById('btn-daltonico');
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', String(ativo));
+        btn.innerHTML = ativo
+            ? '<span class="a11y-toggle-icon">🎨</span> Desativar'
+            : '<span class="a11y-toggle-icon">🎨</span> Ativar';
+    }
+
     /* ─── Redefinir tudo ─────────────────────────────────────── */
     window.resetarTudo = function () {
         altoContraste = false;
         espacamento   = false;
+        daltonico     = false;
 
-        document.body.classList.remove('alto-contraste', 'espacamento-aumentado');
+        document.body.classList.remove('alto-contraste', 'espacamento-aumentado', 'modo-daltonico');
         localStorage.removeItem(LS.CONTRASTE);
         localStorage.removeItem(LS.ESPACO);
+        localStorage.removeItem(LS.DALTONICO);
 
         atualizarBotaoContraste(false);
         atualizarBotaoEspaco(false);
+        atualizarBotaoDaltonico(false);
 
         aplicarNivel(NIVEL_PADRAO); // também limpa LS.NIVEL
         anunciarSR('Configurações de acessibilidade redefinidas');
@@ -265,6 +288,10 @@
     if (espacamento) {
         document.body.classList.add('espacamento-aumentado');
         atualizarBotaoEspaco(true);
+    }
+    if (daltonico) {
+        document.body.classList.add('modo-daltonico');
+        atualizarBotaoDaltonico(true);
     }
 
 })();

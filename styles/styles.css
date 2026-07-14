@@ -1091,3 +1091,146 @@ html {
         min-width: 210px;
     }
 }
+
+/* =================== ACESSIBILIDADE =================== */
+/* Espaçamento aumentado */
+body.espacamento-aumentado .container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+body.espacamento-aumentado .displayButtons {
+    gap: 20px;
+    margin-top: 20px;
+}
+
+body.espacamento-aumentado .btn {
+    padding: 20px 24px;
+}
+
+body.espacamento-aumentado li {
+    padding: 24px 24px;
+    margin-bottom: 16px;
+    line-height: 1.8;
+}
+
+body.espacamento-aumentado .descricaoDiv {
+    gap: 16px 20px;
+}
+
+body.espacamento-aumentado .search-wrapper {
+    margin-bottom: 24px;
+}
+
+/* Modo Daltônico (Substituindo vermelho por azul seguro para daltônicos) */
+body.modo-daltonico {
+    --cor-primaria: #0055CC;
+    --cor-primaria-hover: #0044AA;
+    --cor-accent: #E68A00;
+}
+
+body.light-mode.modo-daltonico {
+    --cor-primaria: #0044AA;
+    --cor-primaria-hover: #003380;
+}
+
+/* =================== VLIBRAS =================== */
+[vw] .access-button {
+    z-index: 9998 !important;
+}
+
+/* === PC: Quando VLibras está aberto, desloca conteúdo para a esquerda === */
+body.vlibras-aberto .container {
+    max-width: 520px;
+    margin-left: 5%;
+    margin-right: auto;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.vlibras-aberto .sectionCenter {
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.vlibras-aberto .breadcrumb {
+    max-width: 520px;
+    margin-left: 5%;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === Mobile: Botão "Traduzir em Libras" nos cards === */
+.btn-libras-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #1a56db 0%, #2563eb 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all var(--transition-fast);
+    box-shadow: 0 2px 8px rgba(26, 86, 219, 0.25);
+}
+
+.btn-libras-card:hover,
+.btn-libras-card:focus {
+    background: linear-gradient(135deg, #1648b8 0%, #1d4ed8 100%);
+    box-shadow: 0 4px 14px rgba(26, 86, 219, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-libras-card:active {
+    transform: translateY(0);
+}
+
+/* Card selecionado para tradução */
+.resultado-card.libras-ativo {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3), var(--shadow-card) !important;
+}
+
+/* Texto temporário exibido para o VLibras traduzir */
+.vlibras-texto-temp {
+    background: linear-gradient(135deg, #1a56db, #2563eb);
+    color: #FFFFFF;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    border: 2px solid #3b82f6;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+    animation: fadeSlideIn 0.3s ease both;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Em telas mobile, ajusta o VLibras */
+@media (max-width: 768px) {
+    [vw].enabled .vw-plugin-wrapper {
+        max-height: 45vh !important;
+        max-width: 300px !important;
+    }
+
+    [vw] .access-button {
+        width: 50px !important;
+        height: 50px !important;
+        bottom: 12px !important;
+        right: 12px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    [vw].enabled .vw-plugin-wrapper {
+        max-width: 260px !important;
+        max-height: 40vh !important;
+    }
+}
