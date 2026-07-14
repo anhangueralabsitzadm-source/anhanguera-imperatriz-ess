@@ -164,8 +164,6 @@
         <button class="btn" onclick="selecionarTurno('Matutino')">☀️ Matutino</button>
         <button class="btn" onclick="selecionarTurno('Vespertino')">🌤️ Vespertino</button>
         <button class="btn" onclick="selecionarTurno('Noturno')">🌙 Noturno</button>
-        <button class="btn" onclick="selecionarTurno('Matutino - EAD')">💻 Matutino EAD</button>
-        <button class="btn" onclick="selecionarTurno('Noturno - EAD')">💻 Noturno EAD</button>
       </div>
     </div>
 
@@ -259,13 +257,43 @@
       </div>
 
       <div class="a11y-grupo">
+        <span class="a11y-grupo-label">Modo daltônico</span>
+        <button class="a11y-toggle-btn" id="btn-daltonico" onclick="toggleDaltonico()" aria-pressed="false">
+          <span class="a11y-toggle-icon">🎨</span> Ativar
+        </button>
+      </div>
+
+      <div class="a11y-grupo">
         <button class="a11y-ctrl-btn a11y-full-reset" onclick="resetarTudo()">↺ Redefinir tudo</button>
       </div>
     </div>
   </div>
 
+  <!-- VLIBRAS - Tradução para Libras (Gov.br) -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var script = document.createElement('script');
+      script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+      script.onload = function() {
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+      };
+      script.onerror = function() {
+        console.warn('⚠️ Não foi possível carregar o VLibras.');
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+
   <script src="scripts/app.js"></script>
   <script src="scripts/acessibilidade.js"></script>
+  <script src="scripts/navegacao.js"></script>
+  <script src="scripts/vlibras-layout.js"></script>
 
 </body>
 

@@ -335,6 +335,15 @@ function mostrarSecao(id) {
     section.style.animation = 'none';
     section.offsetHeight; // force reflow
     section.style.animation = '';
+
+    // Dar foco ao primeiro elemento interativo da nova seção para navegação contínua
+    setTimeout(() => {
+        // Primeiro tenta encontrar um input de pesquisa, se não achar, pega o primeiro botão ou item de lista
+        const firstFocusable = section.querySelector('input') || section.querySelector('button, [href], select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (firstFocusable) {
+            firstFocusable.focus();
+        }
+    }, 100);
 }
 
 // =================== Funções de Seleção ===================
@@ -415,7 +424,9 @@ function mostrarCursos() {
     cursos.forEach(curso => {
         const li = document.createElement('li');
         li.textContent = curso;
+        li.tabIndex = 0;
         li.onclick = () => mostrarProfessores(curso);
+        li.addEventListener('keydown', (e) => { if (e.key === 'Enter') li.click(); });
         lista.appendChild(li);
     });
 }
@@ -526,7 +537,9 @@ function mostrarCursosLaboratorio() {
     cursos.forEach(curso => {
         const li = document.createElement('li');
         li.textContent = curso;
+        li.tabIndex = 0;
         li.onclick = () => mostrarLaboratorioPorCurso(curso);
+        li.addEventListener('keydown', (e) => { if (e.key === 'Enter') li.click(); });
         lista.appendChild(li);
     });
 }
