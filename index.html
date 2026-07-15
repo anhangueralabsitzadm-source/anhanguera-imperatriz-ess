@@ -176,7 +176,7 @@
         </button>
       </div>
       <div class="search-wrapper">
-        <input type="text" id="filtro-input-laboratorio" placeholder="Buscar laboratório..."
+        <input type="text" id="filtro-input-laboratorio" placeholder="Buscar curso..."
           oninput="filtrarListaLaboratorio()">
         <span class="search-icon">🔍</span>
       </div>
@@ -277,13 +277,46 @@
     </div>
   </div>
   <script>
-    (function() {
+    (function () {
       var script = document.createElement('script');
       script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
-      script.onload = function() {
+      script.onload = function () {
         new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+        // O widget instala sua inicialização em window.onload. Se o script do
+        // gov.br terminar de baixar depois da página já ter carregado, esse onload
+        // nunca dispara e o ícone não renderiza — disparamos manualmente
+        if (document.readyState === 'complete' && typeof window.onload === 'function') {
+          window.onload();
+        }
+
+        // O VLibras toca a animação de boas-vindas em toda abertura, sem opção
+        // nativa de pular. Para quem já usou antes (flag no localStorage),
+        // neutralizamos o playWellcome assim que o player é criado (o player só
+        // existe depois do primeiro clique no ícone)
+        var accessBtn = document.querySelector('[vw-access-button]');
+        if (!accessBtn) return;
+
+        accessBtn.addEventListener('click', function aoAbrir() {
+          accessBtn.removeEventListener('click', aoAbrir);
+
+          var jaUsou = false;
+          try { jaUsou = localStorage.getItem('anhanguera_vlibras_usado') === 'true'; } catch (e) { }
+
+          var tentativas = 0;
+          var patch = setInterval(function () {
+            if (++tentativas > 100) { clearInterval(patch); return; }
+            if (window.plugin && window.plugin.player) {
+              clearInterval(patch);
+              if (jaUsou && typeof window.plugin.player.playWellcome === 'function') {
+                window.plugin.player.playWellcome = function () { };
+              }
+              try { localStorage.setItem('anhanguera_vlibras_usado', 'true'); } catch (e) { }
+            }
+          }, 200);
+        });
       };
-      script.onerror = function() {
+      script.onerror = function () {
         console.warn('⚠️ Não foi possível carregar o VLibras.');
       };
       document.head.appendChild(script);

@@ -336,7 +336,11 @@ function mostrarSecao(id) {
     section.offsetHeight; // force reflow
     section.style.animation = '';
 
-    // Dar foco ao primeiro elemento interativo da nova seção para navegação contínua
+    // Dar foco ao primeiro elemento interativo da nova seção para navegação contínua.
+    // Apenas em desktop: no celular, focar um input abre o teclado automaticamente
+    const ehTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (ehTouch) return;
+
     setTimeout(() => {
         // Primeiro tenta encontrar um input de pesquisa, se não achar, pega o primeiro botão ou item de lista
         const firstFocusable = section.querySelector('input') || section.querySelector('button, [href], select, textarea, [tabindex]:not([tabindex="-1"])');
