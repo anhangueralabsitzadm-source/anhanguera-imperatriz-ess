@@ -591,6 +591,19 @@ li:active {
     color: rgba(255, 107, 107, 0.6) !important;
 }
 
+.badge-cancelado {
+    display: inline-block;
+    background: #E52520;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    grid-column: 1 / -1;
+}
+
 /* =================== EMPTY STATE =================== */
 .empty-state {
     text-align: center;
@@ -1140,26 +1153,28 @@ body.light-mode.modo-daltonico {
 }
 
 /* === PC: Quando VLibras está aberto, desloca conteúdo para a esquerda === */
-body.vlibras-aberto .container {
-    max-width: 520px;
-    margin-left: 5%;
-    margin-right: auto;
-    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+@media (min-width: 769px) {
+    body.vlibras-aberto .container {
+        max-width: 520px;
+        margin-left: 5%;
+        margin-right: auto;
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.vlibras-aberto .sectionCenter {
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.vlibras-aberto .breadcrumb {
+        max-width: 520px;
+        margin-left: 5%;
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 }
 
-body.vlibras-aberto .sectionCenter {
-    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-body.vlibras-aberto .breadcrumb {
-    max-width: 520px;
-    margin-left: 5%;
-    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* === Mobile: Botão "Traduzir em Libras" nos cards === */
+/* Botão "Traduzir em Libras" nos cards — só aparece com o VLibras aberto */
 .btn-libras-card {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     gap: 6px;
@@ -1177,6 +1192,10 @@ body.vlibras-aberto .breadcrumb {
     letter-spacing: 0.3px;
     transition: all var(--transition-fast);
     box-shadow: 0 2px 8px rgba(26, 86, 219, 0.25);
+}
+
+body.vlibras-aberto .btn-libras-card {
+    display: flex;
 }
 
 .btn-libras-card:hover,

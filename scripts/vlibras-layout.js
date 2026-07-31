@@ -8,11 +8,6 @@
 (function () {
     'use strict';
 
-    // =================== Detectar mobile ===================
-    function isMobile() {
-        return window.innerWidth <= 768;
-    }
-
     // =================== PC: Layout lateral ===================
 
     let vlibrasAberto = false;
@@ -24,9 +19,10 @@
         return style.display !== 'none' && wrapper.offsetHeight > 50;
     }
 
+    // Roda em qualquer dispositivo: controla a classe `vlibras-aberto` no body,
+    // que tanto desloca o layout no PC (via CSS com media query) quanto decide
+    // se o botão "Traduzir em Libras" deve aparecer nos cards (em todos os tamanhos de tela).
     function ajustarLayoutPC() {
-        if (isMobile()) return;
-
         const estaAberto = verificarVlibrasAberto();
 
         if (estaAberto && !vlibrasAberto) {
@@ -198,11 +194,7 @@
         adicionarBotoesLibras();
 
         window.addEventListener('resize', () => {
-            if (!isMobile()) {
-                ajustarLayoutPC();
-            } else {
-                document.body.classList.remove('vlibras-aberto');
-            }
+            ajustarLayoutPC();
         });
     }
 

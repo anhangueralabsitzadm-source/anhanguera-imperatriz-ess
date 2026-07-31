@@ -466,7 +466,8 @@ function mostrarProfessores(curso) {
         const li = document.createElement('li');
         li.className = 'resultado-card';
 
-        if (typeof item.sala === 'string' && item.sala.trim().toLowerCase() === 'aula cancelada') {
+        const isCancelada = typeof item.sala === 'string' && item.sala.trim().toLowerCase() === 'aula cancelada';
+        if (isCancelada) {
             li.classList.add('cancelado');
         }
 
@@ -477,6 +478,7 @@ function mostrarProfessores(curso) {
         const detalhesDiv = document.createElement('div');
         detalhesDiv.className = 'descricaoDiv';
         detalhesDiv.innerHTML = `
+            ${isCancelada ? '<div class="badge-cancelado">❌ AULA CANCELADA</div>' : ''}
             <div class="info-item info-full">
                 <span class="info-icon">📖</span>
                 <span><span class="info-label">Disciplina </span><span class="info-value">${item.disciplina}</span></span>
@@ -579,7 +581,8 @@ function mostrarLaboratorioPorCurso(curso) {
         const li = document.createElement('li');
         li.className = 'resultado-card';
 
-        if (item.laboratorio.trim().toLowerCase() === 'aula cancelada') {
+        const isCancelada = item.laboratorio.trim().toLowerCase() === 'aula cancelada';
+        if (isCancelada) {
             li.classList.add('cancelado');
         }
 
@@ -593,6 +596,7 @@ function mostrarLaboratorioPorCurso(curso) {
         const detalhesDiv = document.createElement('div');
         detalhesDiv.className = 'descricaoDiv';
         detalhesDiv.innerHTML = `
+            ${isCancelada ? '<div class="badge-cancelado">❌ AULA CANCELADA</div>' : ''}
             <div class="info-item info-full">
                 <span class="info-icon">📖</span>
                 <span><span class="info-label">Disciplina </span><span class="info-value">${item.disciplina}</span></span>
