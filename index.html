@@ -79,6 +79,7 @@
         <button class="btn" onclick="selecionarPeriodo('Vespertino')">🌤️ Vespertino - Presencial</button>
         <button class="btn" onclick="selecionarPeriodo('Noturno')">🌙 Noturno - Presencial</button>
         <button class="btn" onclick="selecionarPeriodo('Matutino - EAD')">💻 Matutino - EAD</button>
+        <button class="btn" onclick="selecionarPeriodo('Vespertino - EAD')">💻 Vespertino - EAD</button>
         <button class="btn" onclick="selecionarPeriodo('Noturno - EAD')">💻 Noturno - EAD</button>
       </div>
     </div>
@@ -278,6 +279,19 @@
   </div>
   <script>
     (function () {
+      // O widget do VLibras (v7+) salva "isOpen" em localStorage e reabre sozinho
+      // a cada visita (no iPhone isso deixava a janela aberta no carregamento, com
+      // os ícones do cabeçalho sem aparecer). Zeramos o estado ANTES de carregar o
+      // plugin para ele sempre iniciar fechado, com a mãozinha, abrindo só no toque.
+      try {
+        var chaveVlibras = '@vlibras-widget';
+        var estadoVlibras = JSON.parse(localStorage.getItem(chaveVlibras) || 'null');
+        if (estadoVlibras && estadoVlibras.state && estadoVlibras.state.isOpen) {
+          estadoVlibras.state.isOpen = false;
+          localStorage.setItem(chaveVlibras, JSON.stringify(estadoVlibras));
+        }
+      } catch (e) { }
+
       var script = document.createElement('script');
       script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
       script.onload = function () {
